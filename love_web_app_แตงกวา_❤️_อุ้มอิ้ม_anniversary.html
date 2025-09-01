@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>สุขสันต์วันครบรอบ – แตงกวา × เจ้าอุ้ม</title>
+<meta name="description" content="เว็บบอกรักสำเร็จรูปสำหรับวันครบรอบของแตงกวาและอุ้มอิ้ม" />
+<style>
+  :root{
+    --bg1:#ffdde1; /* baby pink */
+    --bg2:#ee9ca7; /* pink gradient */
+    --card:#ffffffee;
+    --text:#44222a;
+    --accent:#ff5d8f;
+    --accent-2:#ff8fb1;
+    --shadow:0 20px 60px rgba(0,0,0,.18);
+    --radius:28px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;}
+  body{
+    margin:0; font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", sans-serif;
+    color:var(--text);
+    background: radial-gradient(1200px 800px at 10% 10%, #fff5f7, transparent 60%),
+                radial-gradient(800px 600px at 90% 20%, #ffe3ec, transparent 60%),
+                linear-gradient(140deg, var(--bg1), var(--bg2));
+    overflow-x:hidden;
+  }
+  .wrap{
+    max-width:920px; margin:0 auto; padding:32px; min-height:100%; display:grid; place-items:center;
+  }
+  .card{
+    width:100%; background:var(--card); backdrop-filter: blur(6px); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:28px 24px 32px; position:relative; overflow:hidden;
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border-radius:999px; background:#fff; box-shadow:0 6px 16px rgba(0,0,0,.08);
+    font-weight:600; color:#ff4d88; letter-spacing:.2px;
+  }
+  .heart{ width:18px; height:18px; display:inline-block; position:relative; transform: translateY(1px); }
+  .heart:before, .heart:after{
+    content:""; position:absolute; width:50%; height:80%; background:currentColor; border-radius:999px 999px 0 0; top:20%; transform-origin:bottom center;
+  }
+  .heart:before{ left:8%; transform: rotate(-45deg); }
+  .heart:after{ right:8%; transform: rotate(45deg); }
+  h1{
+    margin:14px 0 6px; font-size: clamp(28px, 5.2vw, 56px); line-height:1.05; text-wrap:balance;
+  }
+  .subtitle{opacity:.75; font-size:clamp(14px, 2.4vw, 18px);}
+  .names{ font-weight:800; color:#ff3f77; text-shadow:0 2px 0 rgba(255,255,255,.6); }
+  .type{
+    --caret:#ff3f77; font-weight:700; white-space:nowrap; overflow:hidden; border-right:3px solid var(--caret);
+    animation: caret 1s step-end infinite;
+  }
+  @keyframes caret{50%{border-color:transparent}}
+
+  .actions{ display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 6px}
+  button{
+    appearance:none; border:0; background:linear-gradient(180deg, var(--accent), var(--accent-2)); color:#fff;
+    padding:14px 18px; border-radius:16px; font-weight:800; letter-spacing:.2px; cursor:pointer; box-shadow:0 10px 20px rgba(255,93,143,.35);
+    transition: transform .12s ease, filter .2s ease; font-size:16px;
+  }
+  button:hover{ transform: translateY(-2px); }
+  button.secondary{ background:#fff; color:#ff3f77; box-shadow:0 8px 18px rgba(0,0,0,.08); border:2px solid #ffd1de; }
+
+  .letter{ margin-top:12px; background:#fff; border:2px dashed #ffd1de; border-radius:18px; padding:18px; line-height:1.7; display:none; }
+  .letter.show{ display:block; animation:pop .35s ease both; }
+  @keyframes pop{ from{ opacity:0; transform:scale(.98);} to{opacity:1; transform:scale(1);} }
+
+  .footer{ margin-top:18px; opacity:.75; font-size:13px; text-align:center; }
+
+  /* Floating hearts */
+  .float-hearts{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .float-hearts span{ position:absolute; bottom:-40px; font-size: clamp(16px, 2vw, 24px); animation: floatUp linear forwards; color:#ff6b9f; opacity:.7}
+  @keyframes floatUp{ to{ transform:translateY(-120vh) rotate(20deg); opacity:0 } }
+
+  /* Confetti canvas */
+  #confetti{ position:fixed; inset:0; pointer-events:none; }
+
+  /* mini settings panel */
+  .panel{ position:fixed; right:18px; bottom:18px; background:#fff; border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.16); padding:14px; width:min(360px, 92vw)}
+  .panel h3{ margin:0 0 8px; font-size:16px }
+  .row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  .panel input{ width:100%; padding:10px 12px; border-radius:12px; border:2px solid #ffd1de; font-size:14px }
+  .panel .small{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; font-size:13px }
+  .panel .small label{ display:flex; align-items:center; gap:8px }
+
+  /* Hide panel by default on present */
+  .panel{ opacity:.95 }
+
+  /* Responsive tune */
+  .hero{ display:grid; grid-template-columns: 1.1fr .9fr; gap:20px; align-items:center }
+  @media (max-width: 820px){ .hero{ grid-template-columns:1fr } }
+
+  .imgwrap{ display:grid; place-items:center }
+  .heart-burst{ width:220px; height:220px; position:relative; filter: drop-shadow(0 16px 24px rgba(255,55,105,.3)); }
+  .heart-burst svg{ width:100%; height:100% }
+  .pulse{ animation: pulse 1.3s ease-in-out infinite }
+  @keyframes pulse{ 50%{ transform: scale(1.05)} }
+
+  a.link{ color:#ff3f77; font-weight:700; text-decoration:none; border-bottom:2px solid #ffd1de }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <main class="card">
+    <div class="float-hearts" id="floatHearts" aria-hidden="true"></div>
+    <div class="hero">
+      <section>
+        <span class="badge"><span class="heart" style="color:#ff3f77"></span> Happy Anniversary</span>
+        <h1>
+          <span class="names" id="names">แตงกวา × เจ้าอุ้ม</span><br/>
+          <span class="type" id="typeText">สุขสันต์วันครบรอบ 9 เดือน ♡</span>
+        </h1>
+        <p class="subtitle" id="subtitle">ขอบคุณที่อยู่ข้างกันในทุก ๆ วัน วันนี้ป๋ามีของขวัญเล็ก ๆ ให้เธอ</p>
+        <div class="actions">
+          <button id="reveal">เปิดของขวัญ 💝</button>
+          <button class="secondary" id="sweet">สุ่มคำหวาน ✨</button>
+        </div>
+        <section class="letter" id="letter">
+          <p>ถึงอุ้มอิ้มของแตงกวา,</p>
+          <p>สุขสันต์วันครบรอบนะ ขอบคุณที่ทำให้ทุกเช้าหวานขึ้นและทุกคืนอบอุ่นขึ้น อุ้มอิ้มคือบ้านและความสบายใจของป๋าเสมอ 🏡💖</p>
+          <p>ไม่ว่าโลกจะวุ่นวายแค่ไหน แตงกวาจะเป็นที่พักให้อุ้ม และจะจับมือกันเดินไปเรื่อย ๆ นะ</p>
+          <p>รักที่สุด,<br/>แตงกวา</p>
+        </section>
+        <div class="footer" id="dateNote"></div>
+      </section>
+      <section class="imgwrap">
+        <div class="heart-burst pulse" aria-hidden="true">
+          <!-- Cute heart SVG -->
+          <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 80) rotate(90) scale(80)">
+                <stop stop-color="#ff9fba"/>
+                <stop offset="1" stop-color="#ff5d8f"/>
+              </radialGradient>
+            </defs>
+            <g>
+              <path d="M81 132C64 112 22 94 22 60C22 40 38 26 57 26C69 26 77 32 81 40C85 32 93 26 105 26C124 26 140 40 140 60C140 94 98 112 81 132Z" fill="url(#g)"/>
+              <circle cx="50" cy="50" r="10" fill="#fff" opacity=".5"/>
+              <circle cx="58" cy="42" r="6" fill="#fff" opacity=".6"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Audio (royalty-free gentle tone) - tiny base64 beep so file is single-file -->
+<audio id="audio" preload="auto">
+  <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAACcAAAACAAACcQAAACQAAAD/4QBYaXNwAAAAABJNVFJLAYAAABJAAAACgAABG1hZGUgd2l0aCBsb3Zl//sQxAAA" type="audio/mp3" />
+</audio>
+
+<script>
+  // --- Helper: URL params allow quick personalization: ?a=แตงกวา&b=อุ้มอิ้ม&msg=รักที่สุด
+  const params = new URLSearchParams(location.search);
+  const A = decodeURIComponent(params.get('a') || 'แตงกวา');
+  const B = decodeURIComponent(params.get('b') || 'อุ้มอิ้ม');
+  const MSG = decodeURIComponent(params.get('msg') || 'สุขสันต์วันครบรอบนะ ♡');
+
+  const elNames = document.getElementById('names');
+  const elType = document.getElementById('typeText');
+  const elSub = document.getElementById('subtitle');
+  elNames.textContent = `${A} × ${B}`;
+  typeText(elType, MSG, 24);
+
+  // Date note
+  const dateNote = document.getElementById('dateNote');
+  const now = new Date();
+  const th = new Intl.DateTimeFormat('th-TH', { dateStyle:'full' }).format(now);
+  dateNote.textContent = `วันนี้ ${th} – วันพิเศษของเรา ❤`;
+
+  // Floating hearts generator
+  const float = document.getElementById('floatHearts');
+  function spawnHeart(){
+    const s = document.createElement('span');
+    s.textContent = Math.random() > .5 ? '❤' : '💗';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (6 + Math.random()*6) + 's';
+    s.style.fontSize = (16 + Math.random()*20) + 'px';
+    float.appendChild(s);
+    setTimeout(()=> s.remove(), 12000);
+  }
+  setInterval(spawnHeart, 500);
+  for(let i=0;i<12;i++) spawnHeart();
+
+  // Typewriter
+  function typeText(el, text, speed=28){
+    el.textContent = '';
+    let i=0; const id = setInterval(()=>{
+      el.textContent += text[i++] || '';
+      if(i>text.length) clearInterval(id);
+    }, speed);
+  }
+
+  // Confetti
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let W, H; function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+  addEventListener('resize', resize); resize();
+  const pieces = [];
+  function blast(x=W/2, y=H/2, n=140){
+    for(let i=0;i<n;i++){
+      pieces.push({
+        x, y,
+        vx:(Math.random()*2-1)*6,
+        vy:(Math.random()*-2-3)*Math.random()*3,
+        g:.15 + Math.random()*.25,
+        s: 2 + Math.random()*5,
+        a: 1,
+        r: Math.random()*Math.PI,
+        rr: (Math.random()-.5)*0.2,
+        shape: Math.random()<.5? 'rect':'circle',
+        hue: 330 + Math.random()*40 // pinkish
+      });
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=pieces.length-1;i>=0;i--){
+      const p = pieces[i];
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.rr; p.a -= .007;
+      if(p.a<=0 || p.y>H+20){ pieces.splice(i,1); continue; }
+      ctx.globalAlpha = Math.max(p.a,0);
+      ctx.fillStyle = `hsl(${p.hue},85%,65%)`;
+      ctx.beginPath();
+      if(p.shape==='rect'){
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillRect(-p.s, -p.s, p.s*2, p.s*2); ctx.restore();
+      } else {
+        ctx.arc(p.x,p.y,p.s,0,Math.PI*2); ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  // Actions
+  const revealBtn = document.getElementById('reveal');
+  const letter = document.getElementById('letter');
+  revealBtn.addEventListener('click', ()=>{
+    letter.classList.toggle('show');
+    blast(innerWidth*0.32, innerHeight*0.35, 200);
+    blast(innerWidth*0.7, innerHeight*0.35, 200);
+  });
+
+  const sweetBtn = document.getElementById('sweet');
+  const sweets = [
+    'เธอคือกาแฟแก้วโปรด ที่ทำให้หัวใจตื่นทุกเช้า ☕️',
+    'ขออยู่ข้างเธอไปจนความรักแก่กว่าเรา 💞',
+    'รักอุ้มอิ้มเท่าท้องฟ้าทั้งใบ + ดาวทั้งดวง ✨',
+    'ถ้าความคิดถึงเป็นดอกไม้ ตอนนี้บ้านเราคงเป็นสวนแล้ว 🌷',
+    'อยู่ด้วยกันนาน ๆ นะ จะคอยเป็นร่มในวันที่ฝนตก ☔',
+    'ยิ้มของเธอเป็นพลังงานสะอาด เติมแล้วหัวใจวิ่งได้ทั้งวัน ☀️',
+  ];
+  sweetBtn.addEventListener('click', ()=>{
+    const pick = sweets[Math.floor(Math.random()*sweets.length)];
+    elSub.textContent = pick;
+    blast(innerWidth*0.5, innerHeight*0.6, 120);
+  });
+
+  // Music toggle
+  const musicBtn = document.getElementById('music');
+  const audio = document.getElementById('audio');
+  let on = false;
+  musicBtn.addEventListener('click', async ()=>{
+    try{
+      if(!on){ await audio.play(); musicBtn.textContent='ปิดเพลง ♫'; }
+      else{ audio.pause(); musicBtn.textContent='เปิดเพลง ♫'; }
+      on = !on;
+    }catch(e){ alert('กดอีกครั้งเพื่อเปิดเสียงนะคะ'); }
+  });
+
+  // Tiny presenter helper: allow quick edit via corner panel
+  const panel = document.createElement('div');
+  panel.className='panel';
+  panel.innerHTML = `
+    <h3>ปรับแต่งเร็ว</h3>
+    <div class="row">
+      <div>
+        <label>ชื่อ A</label>
+        <input id="inA" value="${A}">
+      </div>
+      <div>
+        <label>ชื่อ B</label>
+        <input id="inB" value="${B}">
+      </div>
+    </div>
+    <div style="margin-top:10px">
+      <label>ข้อความขึ้นต้น</label>
+      <input id="inMsg" value="${MSG}">
+    </div>
+    <div class="small">
+      <label><input type="checkbox" id="autoBlast" checked> เอฟเฟกต์หัวใจ</label>
+      <button id="copyLink" class="secondary" style="padding:8px 12px; border:2px solid #ffd1de; border-radius:12px; font-weight:700">คัดลอกลิงก์ส่วนตัว</button>
+    </div>
+  `;
+  document.body.appendChild(panel);
+  panel.querySelector('#inA').addEventListener('input', e=>{ updateNames(e.target.value, null) })
+  panel.querySelector('#inB').addEventListener('input', e=>{ updateNames(null, e.target.value) })
+  panel.querySelector('#inMsg').addEventListener('input', e=>{ typeText(elType, e.target.value, 18) })
+  panel.querySelector('#copyLink').addEventListener('click', ()=>{
+    const url = `${location.origin}${location.pathname}?a=${encodeURIComponent(elNames.textContent.split(' × ')[0])}&b=${encodeURIComponent(elNames.textContent.split(' × ')[1])}&msg=${encodeURIComponent(elType.textContent)}`;
+    navigator.clipboard.writeText(url).then(()=>{
+      alert('คัดลอกลิงก์แล้ว! ส่งให้แฟนได้เลย');
+    });
+  });
+
+  function updateNames(a, b){
+    const [oldA, oldB] = elNames.textContent.split(' × ');
+    elNames.textContent = `${a ?? oldA} × ${b ?? oldB}`;
+  }
+
+  // Auto burst when page loads
+  setTimeout(()=> blast(innerWidth*0.5, innerHeight*0.35, 300), 600);
+</script>
+</body>
+</html>
